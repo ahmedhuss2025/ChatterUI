@@ -10,7 +10,7 @@ import { Theme } from '@lib/theme/ThemeManager'
 
 type ButtonData = {
     name: string
-    path: Href
+    path: string
     icon?: keyof typeof AntDesign.glyphMap
 }
 
@@ -32,7 +32,7 @@ const DrawerButton = ({ item, index }: DrawerButtonProps) => {
             <TouchableOpacity
                 style={styles.largeButton}
                 onPress={() => {
-                    router.push(item.path)
+                    router.push(item.path as Href)
                 }}>
                 <AntDesign size={24} name={item.icon ?? 'question'} color={color.text._400} />
                 <Text style={styles.largeButtonText}>{item.name}</Text>
@@ -101,6 +101,26 @@ const getPaths = (remote: boolean): ButtonData[] => [
         name: 'TTS',
         path: '/screens/TTSManagerScreen',
         icon: 'sound',
+    },
+    {
+        name: 'Watchlist',
+        path: '/screens/WatchlistScreen',
+        icon: 'star',
+    },
+    {
+        name: 'Portfolio',
+        path: '/screens/PortfolioScreen',
+        icon: 'wallet',
+    },
+    {
+        name: 'Market Movers',
+        path: '/screens/MarketMoversScreen',
+        icon: 'rise',
+    },
+    {
+        name: 'News',
+        path: '/screens/NewsScreen',
+        icon: 'notification',
     },
     {
         name: 'Logs',

@@ -10,6 +10,11 @@ import { Characters } from '@lib/state/Characters'
 import { Chats } from '@lib/state/Chat'
 import { Logger } from '@lib/state/Logger'
 
+type NotificationPermissionResult = {
+    granted: boolean
+    status?: string
+}
+
 export const setupNotifications = () => {
     Notifications.setNotificationHandler({
         handleNotification: async () => ({
@@ -32,13 +37,13 @@ export async function registerForPushNotificationsAsync() {
         })
     }
 
-    const { status: existingStatus } = await Notifications.getPermissionsAsync()
-    let finalStatus = existingStatus
-    if (existingStatus !== 'granted') {
-        const { status } = await Notifications.requestPermissionsAsync()
-        finalStatus = status
+    const existingStatus = await Notifications.getPermissionsAsync() as unknown as NotificationPermissionResult
+    let finalStatus = existingStatus.granted
+    if (!finalStatus) {
+        const status = (await Notifications.requestPermissionsAsync()) as unknown as NotificationPermissionResult
+        finalStatus = status.granted
     }
-    if (finalStatus !== 'granted') {
+    if (!finalStatus) {
         Alert.alert({
             title: 'Permission Required',
             description: 'ChatterUI requires permissions to send you notifications.',
